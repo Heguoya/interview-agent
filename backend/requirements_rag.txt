@@ -1,0 +1,7 @@
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=1.10.0
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.4
+duckduckgo-search>=4.0.0
+numpy>=1.24.0

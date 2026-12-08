@@ -1,0 +1,61 @@
+# ============================================================
+# Interview Agent — .gitignore（自包含，独立仓库根 = interview-web/）
+# ============================================================
+
+# ---- Secrets（保留模板，排除真实配置）----
+.env
+.env.*
+!.env.example
+!.env.docker
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Node / 前端构建 ----
+node_modules/
+dist/
+unpackage/
+.hbuilderx/
+miniprogram_npm/
+
+# ---- 数据库 / 向量 / 运行时数据 ----
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+chroma_db/
+chroma_db_test/
+chroma_test_e2e/
+data/
+backend/data/
+backend/eval_traces.db*
+
+# ---- 日志 ----
+*.log
+
+# ---- IDE / 编辑器 ----
+.idea/
+.vscode/
+*.iml
+
+# ---- WorkBuddy 本地记忆（不提交）----
+.workbuddy/
+
+# ---- Windows 重定向产物 ----
+backend/nul
+
+# ---- 内部规划稿（非开源交付物，不对外公开）----
+AI面试Agent完整规划方案.md
+会员体系与长期演进方案.md
+向量库选型与变现方案.md
+小程序登录问题诊断.md
+微信公众号运营优化方案.md
+面试Agent分析与部署方案.md
+repo-analysis-report.md

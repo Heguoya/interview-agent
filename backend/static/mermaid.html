@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mermaid 图表</title>
+  <style>
+    html, body { margin: 0; padding: 12px; background: #fff; color: #1f2328;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    #diagram { width: 100%; overflow-x: auto; text-align: center; }
+    #diagram svg { max-width: 100%; height: auto; }
+    #error { display: none; white-space: pre-wrap; background: #fff4f4; border: 1px solid #ffd0d0;
+      color: #b00020; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
+    .hint { color: #888; font-size: 12px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="hint">Mermaid 图表（由后端本地渲染）</div>
+  <div id="diagram"></div>
+  <pre id="error"></pre>
+
+  <script src="./mermaid.min.js"></script>
+  <script>
+    function getParam(name) {
+      var m = new RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+      return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    }
+    function showError(msg, src) {
+      var el = document.getElementById('error');
+      el.style.display = 'block';
+      el.textContent = '⚠️ 图表渲染失败：\n' + msg + '\n\n--- 原始源码 ---\n' + src;
+    }
+    (function () {
+      var src = getParam('code');
+      if (!src) { showError('未提供 code 参数', ''); return; }
+      try {
+        mermaid.initialize({ startOnLoad: false, securityLevel: 'loose', theme: 'default' });
+      } catch (e) {}
+      mermaid.render('graphSvg', src).then(function (res) {
+        document.getElementById('diagram').innerHTML = res.svg;
+      }).catch(function (err) {
+        showError((err && err.message) ? err.message : String(err), src);
+      });
+    })();
+  </script>
+</body>
+</html>

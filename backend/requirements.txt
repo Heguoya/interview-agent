@@ -1,0 +1,58 @@
+# ============================================================
+# Interview Agent Platform v4 — Dependencies
+# ============================================================
+
+# --- Web Framework ---
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+websockets>=11.0
+python-multipart>=0.0.6
+pydantic>=2.0.0
+
+# --- RAG Pipeline ---
+llama-index>=0.10.0
+llama-index-core>=0.10.0
+sentence-transformers>=2.6.0
+chromadb>=0.4.22
+
+# --- LLM ---
+ollama>=0.1.0
+openai>=1.0.0                # API fallback
+
+# --- Voice ---
+edge-tts>=6.1.0              # Free TTS (default)
+faster-whisper>=0.10.0       # ASR (local offline)
+httpx>=0.26.0                # HTTP client for cloud ASR
+
+# --- Optional: Qianwen TTS + Dashscope ASR (premium) ---
+dashscope>=1.17.0
+
+# --- Database ---
+sqlalchemy>=2.0.0
+aiosqlite>=0.19.0             # Async SQLite driver (fallback)
+pgvector>=0.2.5               # pgvector SQLAlchemy type + psycopg2 adapter
+psycopg2-binary>=2.9.0        # Sync PG driver for the (sync) vector store engine
+asyncpg>=0.30.0               # Async PG driver for the app's async engine
+
+# --- Redis (state externalization: auth sessions, rate-limit counters, interview state) ---
+redis>=5.0.0                # redis.asyncio client used by main.py / orchestrator / rate_limiter
+
+# --- WeChat Pay V3 (RSA/AES crypto + HTTP) ---
+cryptography>=41.0.0          # RSA sign+verify, AES-256-GCM decrypt
+requests>=2.31.0              # Outgoing HTTP to WeChat Pay API
+
+# --- Utilities ---
+tiktoken>=0.5.0
+numpy>=1.24.0
+pyyaml>=6.0
+
+# --- Optional: JSON logging ---
+python-json-logger>=2.0.0
+
+# --- Test / Dev ---
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+# aiosqlite is also listed under Database; repeated here to make the test
+# dependency set self-contained.
+aiosqlite>=0.19.0
+
